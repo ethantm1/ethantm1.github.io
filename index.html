@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethan Morrill – Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1420;
+  --surface: #171e2d;
+  --line: #2a3347;
+  --text: #d9dfeb;
+  --muted: #8d98b0;
+  --accent: #9db8ff;
+  --font: "Courier Prime", "Courier New", Courier, monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+a { color: var(--accent); text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* Navigation */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 20;
+}
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+  background: rgba(15, 20, 32, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 960px; margin: 0 auto; padding: 0 24px;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+}
+.brand { color: var(--text); font-weight: 700; text-decoration: none; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
+.menu > li { position: relative; }
+.menu a, .menu .drop-btn {
+  display: block; padding: 10px 14px; color: var(--text); text-decoration: none;
+  font: inherit; background: none; border: 0; cursor: pointer; border-radius: 4px;
+}
+.menu a:hover, .menu .drop-btn:hover, .menu .drop-btn[aria-expanded="true"] { color: var(--accent); background: var(--surface); }
+.drop-btn::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 10px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg); transition: transform .2s;
+}
+.drop-btn[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+.dropdown {
+  list-style: none; margin: 0; padding: 8px;
+  position: absolute; top: 100%; left: 0; min-width: 260px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 16px 32px rgba(0,0,0,.45);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity .18s, transform .18s, visibility .18s;
+}
+.has-menu.open .dropdown { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) and (min-width: 721px) {
+  .has-menu:hover .dropdown { opacity: 1; visibility: visible; transform: none; }
+  .has-menu:hover .drop-btn { color: var(--accent); background: var(--surface); }
+}
+.dropdown a { padding: 10px 12px; }
+.dropdown small { display: block; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.dropdown a:hover small { color: var(--text); }
+.burger { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 4px; padding: 8px 12px; font: inherit; cursor: pointer; }
+
+/* Layout */
+main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0; }
+h1, h2 { line-height: 1.2; margin: 0 0 20px; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); max-width: 18ch; min-height: 2.4em; }
+h2 { font-size: 1.5rem; }
+.cursor { display: inline-block; width: .55ch; height: 1em; background: var(--accent); vertical-align: -.12em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Hero */
+.hero { padding-top: 96px; border-bottom: 1px solid var(--line); }
+.hero p { max-width: 60ch; color: var(--muted); margin: 0 0 16px; }
+.hero p strong { color: var(--text); font-weight: 400; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { padding: 12px 20px; border: 1px solid var(--accent); border-radius: 4px; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--bg); font-weight: 700; }
+.btn:hover { background: var(--surface); color: var(--accent); }
+.btn.primary:hover { background: #bcd0ff; color: var(--bg); }
+
+/* About */
+.about { border-bottom: 1px solid var(--line); }
+.about p { max-width: 62ch; color: var(--muted); }
+.about ul { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.about li { border: 1px solid var(--line); border-radius: 4px; padding: 4px 12px; font-size: .92rem; }
+
+/* Footer */
+.site-footer { max-width: 960px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; color: var(--muted); }
+.site-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.site-footer p { margin: 0; font-size: .92rem; }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .burger { display: block; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 20px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menu.show { display: flex; }
+  .menu a, .menu .drop-btn { width: 100%; text-align: left; padding: 14px 8px; }
+  .dropdown {
+    position: static; min-width: 0; box-shadow: none; transform: none;
+    display: none; opacity: 1; visibility: visible; margin: 0 0 8px 8px;
+  }
+  .has-menu.open .dropdown { display: block; }
+  section { padding: 56px 0; }
+  .hero { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a class="brand" href="#home">ethantm1</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li class="has-menu" id="projects-item">
+        <button class="drop-btn" id="projects-btn" aria-expanded="false" aria-haspopup="true">Projects</button>
+        <ul class="dropdown">
+          <li><a href="projects/churn-prediction.html">Churn prediction<small>Gradient boosting on 2M subscribers</small></a></li>
+          <li><a href="projects/demand-forecasting.html">Demand forecasting<small>Hierarchical time series for retail</small></a></li>
+          <li><a href="projects/support-ticket-nlp.html">Support ticket triage<small>Transformer-based text classification</small></a></li>
+        </ul>
+      </li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <h1 aria-label="I turn messy data into decisions people trust."><span id="typed"></span><span class="cursor" aria-hidden="true"></span></h1>
+    <p><strong>I’m Ethan Morrill, a data scientist</strong> with seven years of experience in forecasting, experimentation, and machine learning for product teams.</p>
+    <p>My models have cut churn by 18%, trimmed inventory costs by $4M a year, and shipped to millions of users.</p>
+    <div class="cta">
+      <a class="btn primary" href="projects/churn-prediction.html">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About</h2>
+    <p>I started in applied statistics and moved into machine learning because I like questions that have real consequences. Today I lead a small analytics team, where I pair rigorous experiment design with models that stay simple enough to explain.</p>
+    <p>Away from the keyboard, I climb, bake bread, and mentor early-career analysts.</p>
+    <ul aria-label="Skills">
+      <li>Python</li><li>SQL</li><li>PyTorch</li><li>scikit-learn</li><li>Spark</li><li>dbt</li><li>A/B testing</li><li>Forecasting</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <p>Open to new roles and collaborations.<br>© 2026 Alex Morgan</p>
+  <nav aria-label="Contact links">
+    <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:alex@example.com">Email</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  var item = document.getElementById('projects-item');
+  var btn = document.getElementById('projects-btn');
+
+  function setProjects(open) {
+    item.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setProjects(!item.classList.contains('open'));
+  });
+  burger.addEventListener('click', function () {
+    var show = menu.classList.toggle('show');
+    burger.setAttribute('aria-expanded', String(show));
+  });
+  document.addEventListener('click', function (e) {
+    if (!item.contains(e.target)) setProjects(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setProjects(false); menu.classList.remove('show'); burger.setAttribute('aria-expanded', 'false'); }
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { menu.classList.remove('show'); burger.setAttribute('aria-expanded', 'false'); setProjects(false); }
+  });
+
+  // One-time typewriter headline
+  var text = 'I turn messy data into decisions people trust.';
+  var el = document.getElementById('typed');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; return; }
+  var i = 0;
+  (function type() {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(type, 55);
+  })();
+})();
+</script>
+</body>
+</html>
